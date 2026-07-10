@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #EDEAE2;
+  --ink: #17181A;
+  --signal: #C81D2E;
+  --slate: #545B62;
+  --bone: #C9C2B3;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-signal: var(--signal);
+  --color-slate: var(--slate);
+  --color-bone: var(--bone);
+  --font-display: var(--font-big-shoulders);
+  --font-body: var(--font-newsreader);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* Hairline rule utility used throughout instead of default borders */
+.rule {
+  border-top: 1px solid var(--bone);
+}
+
+/* Signature element: a silhouette that never sits still, standing in for
+   "today" changing shape. Pure CSS border-radius morph, no JS required. */
+.morph-shape {
+  animation: morph 14s ease-in-out infinite;
+}
+
+@keyframes morph {
+  0% {
+    border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
+    transform: rotate(0deg);
+  }
+  33% {
+    border-radius: 65% 35% 40% 60% / 55% 65% 35% 45%;
+    transform: rotate(6deg);
+  }
+  66% {
+    border-radius: 35% 65% 55% 45% / 40% 55% 45% 60%;
+    background: var(--signal);
+    transform: rotate(-4deg);
+  }
+  100% {
+    border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
+    transform: rotate(0deg);
+  }
+}
+
+/* Respect reduced motion for the morphing signature shape */
+@media (prefers-reduced-motion: reduce) {
+  .morph-shape {
+    animation: none !important;
+    border-radius: 50%;
+  }
+}
